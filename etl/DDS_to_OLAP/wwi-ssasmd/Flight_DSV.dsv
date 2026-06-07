@@ -1,0 +1,356 @@
+﻿<DataSourceView xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="c9f2e5c7-8fe0-40ae-8ec6-7812b770fdb6" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Flight_DSV</ID>
+  <Name>Flight_DSV</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:CurrentLayout</Name>
+      <Value>_ALL_TABLES_</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:SchemaRestriction</Name>
+      <Value></Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:RetrieveRelationships</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:Layouts</Name>
+      <Value>
+        <Layouts xmlns="">
+          <Diagram>
+            <Name>_ALL_TABLES_</Name>
+            <DiagramLayout />
+            <ShowRelationshipNames>False</ShowRelationshipNames>
+            <UseDiagramDefaultLayout>True</UseDiagramDefaultLayout>
+            <DiagramViewPortLeft>0</DiagramViewPortLeft>
+            <DiagramViewPortTop>0</DiagramViewPortTop>
+            <DiagramBoundingLeft>0</DiagramBoundingLeft>
+            <DiagramBoundingTop>0</DiagramBoundingTop>
+            <DiagramZoom>100</DiagramZoom>
+          </Diagram>
+        </Layouts>
+      </Value>
+    </Annotation>
+  </Annotations>
+  <DataSourceID>Flight_DS</DataSourceID>
+  <Schema>
+    <xs:schema id="Flight_DSV" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+      <xs:element name="Flight_DSV" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:design-time-name="b87d5b6e-525c-47ec-9fd2-a6b13cfd4ba9">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="dbo_Dim_Airlines" msprop:DbTableName="Dim_Airlines" msprop:FriendlyName="Dim_Airlines" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="09c2876b-1de1-45eb-b922-0eb8331cb918">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="AirlineKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="AirlineKey" msprop:DbColumnName="AirlineKey" msprop:design-time-name="56f53097-4fa9-41d0-a5ba-ed0833773588" type="xs:int" />
+                  <xs:element name="AirlineCode" msprop:FriendlyName="AirlineCode" msprop:DbColumnName="AirlineCode" msprop:design-time-name="1893934b-1f50-4d48-abc9-649503f0063c">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="AirlineName" msprop:FriendlyName="AirlineName" msprop:DbColumnName="AirlineName" msprop:design-time-name="b59ce8f1-06e9-470c-8849-c8b3450fc929" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Airports" msprop:DbTableName="Dim_Airports" msprop:FriendlyName="Dim_Airports" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="7f940731-10a3-4390-a0da-b5cdd465bdb6">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="AirportKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="AirportKey" msprop:DbColumnName="AirportKey" msprop:design-time-name="ea6bc558-1014-4ded-8ee9-6e3d3505beb7" type="xs:int" />
+                  <xs:element name="AirportCode" msprop:FriendlyName="AirportCode" msprop:DbColumnName="AirportCode" msprop:design-time-name="7945bdd0-1fce-4db4-baa9-02a277a56db0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="AirportName" msprop:FriendlyName="AirportName" msprop:DbColumnName="AirportName" msprop:design-time-name="779d2827-acf0-4d75-ae8e-e7461d393ebe" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="255" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="City" msprop:FriendlyName="City" msprop:DbColumnName="City" msprop:design-time-name="d43014ce-ff99-4d4b-b0af-85b2c2ce6b57" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="State" msprop:FriendlyName="State" msprop:DbColumnName="State" msprop:design-time-name="b7bb5e90-310d-4f33-aed9-12404711c34e" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Country" msprop:FriendlyName="Country" msprop:DbColumnName="Country" msprop:design-time-name="c1074f67-1370-4e1e-a531-c5b87121a5f7" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Latitude" msprop:FriendlyName="Latitude" msprop:DbColumnName="Latitude" msprop:design-time-name="a3546187-3578-4375-8296-12e49bf5ea82" type="xs:double" minOccurs="0" />
+                  <xs:element name="Longitude" msprop:FriendlyName="Longitude" msprop:DbColumnName="Longitude" msprop:design-time-name="c9422e7f-dc49-4bda-bfa6-2d703f1a31b9" type="xs:double" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_CancellationReason" msprop:DbTableName="Dim_CancellationReason" msprop:FriendlyName="Dim_CancellationReason" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="7c6205d0-fc86-41ff-bc22-802795686812">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="CancellationReasonKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="CancellationReasonKey" msprop:DbColumnName="CancellationReasonKey" msprop:design-time-name="c705f5c5-3b9f-4e10-98ff-495cf4107b2b" type="xs:int" />
+                  <xs:element name="ReasonCode" msprop:FriendlyName="ReasonCode" msprop:DbColumnName="ReasonCode" msprop:design-time-name="1976ffc7-e75e-450e-a409-2af38fdab451">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Description" msprop:FriendlyName="Description" msprop:DbColumnName="Description" msprop:design-time-name="0650a7b4-8769-49fe-99a1-8be7032d5f7b" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Date" msprop:DbTableName="Dim_Date" msprop:FriendlyName="Dim_Date" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="fabb5433-7683-4cdb-99b6-12ec3790f33b">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="DateKey" msprop:FriendlyName="DateKey" msprop:DbColumnName="DateKey" msprop:design-time-name="3124606d-2eb0-4110-8771-3626018d4609" type="xs:int" />
+                  <xs:element name="FullDate" msprop:FriendlyName="FullDate" msprop:DbColumnName="FullDate" msprop:design-time-name="0a138402-d057-40af-9955-bdc7d788f6c1" type="xs:dateTime" />
+                  <xs:element name="Year" msprop:FriendlyName="Year" msprop:DbColumnName="Year" msprop:design-time-name="4c7b7628-9a1e-40bb-af59-0f764c83c45d" type="xs:int" minOccurs="0" />
+                  <xs:element name="Quarter" msprop:FriendlyName="Quarter" msprop:DbColumnName="Quarter" msprop:design-time-name="7ae4d53d-a41e-4e75-9e16-adf5c0161957" type="xs:int" minOccurs="0" />
+                  <xs:element name="Month" msprop:FriendlyName="Month" msprop:DbColumnName="Month" msprop:design-time-name="f40f17d3-1359-4147-8ad8-8381980403b7" type="xs:int" minOccurs="0" />
+                  <xs:element name="MonthName" msprop:FriendlyName="MonthName" msprop:DbColumnName="MonthName" msprop:design-time-name="55173537-a961-441f-852b-c3410036af28" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="DayOfMonth" msprop:FriendlyName="DayOfMonth" msprop:DbColumnName="DayOfMonth" msprop:design-time-name="b02318a5-abbd-4feb-95b4-3346449d91ba" type="xs:int" minOccurs="0" />
+                  <xs:element name="DayOfWeek" msprop:FriendlyName="DayOfWeek" msprop:DbColumnName="DayOfWeek" msprop:design-time-name="8a82ae6e-1975-4b4b-be02-e32c751f4158" type="xs:int" minOccurs="0" />
+                  <xs:element name="DayName" msprop:FriendlyName="DayName" msprop:DbColumnName="DayName" msprop:design-time-name="1d729da0-8aac-43a5-b94b-87de5ccb9193" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="IsWeekend" msprop:FriendlyName="IsWeekend" msprop:DbColumnName="IsWeekend" msprop:design-time-name="e2053ab1-1e9b-4e85-bff4-433a439a67e9" type="xs:boolean" minOccurs="0" />
+                  <xs:element name="Season" msprop:FriendlyName="Season" msprop:DbColumnName="Season" msprop:design-time-name="55954b89-5fc9-4a2f-9b40-264061890477" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Route" msprop:DbTableName="Dim_Route" msprop:FriendlyName="Dim_Route" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="91deba56-795d-4ac0-9799-20ad775bc974">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="RouteKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="RouteKey" msprop:DbColumnName="RouteKey" msprop:design-time-name="49bc9c84-6abd-43fa-8ef5-10a3511d0588" type="xs:int" />
+                  <xs:element name="OriginAirportCode" msprop:FriendlyName="OriginAirportCode" msprop:DbColumnName="OriginAirportCode" msprop:design-time-name="25c78e33-662e-4b8c-af1d-83bfea4fb20e">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="DestAirportCode" msprop:FriendlyName="DestAirportCode" msprop:DbColumnName="DestAirportCode" msprop:design-time-name="57692ae4-97fe-4d92-93e6-a1417cb7f307">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="RouteName" msprop:FriendlyName="RouteName" msprop:DbColumnName="RouteName" msprop:design-time-name="4e2e14e3-eb87-4be4-b1d6-7c12caf32dd8" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Distance" msprop:FriendlyName="Distance" msprop:DbColumnName="Distance" msprop:design-time-name="9f266b1e-e2b6-4c74-92c3-02c972f36102" type="xs:int" minOccurs="0" />
+                  <xs:element name="Source_CreatedDate" msprop:FriendlyName="Source_CreatedDate" msprop:DbColumnName="Source_CreatedDate" msprop:design-time-name="21a067c8-a878-4505-8a32-132632c543b7" type="xs:dateTime" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Dim_Time" msprop:DbTableName="Dim_Time" msprop:FriendlyName="Dim_Time" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="c40f2737-264f-403e-a448-c4fc357d70d3">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="TimeKey" msprop:FriendlyName="TimeKey" msprop:DbColumnName="TimeKey" msprop:design-time-name="f75798d0-1be8-4fe7-82b0-8a969cf8e77e" type="xs:int" />
+                  <xs:element name="TimeValue" msdata:DataType="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" msprop:FriendlyName="TimeValue" msprop:DbColumnName="TimeValue" msprop:design-time-name="2a809d79-e03c-4fea-9dfc-637df39abb71" type="xs:anyType" />
+                  <xs:element name="Hour" msprop:FriendlyName="Hour" msprop:DbColumnName="Hour" msprop:design-time-name="82432f8c-9b1d-4b5b-bec7-64964eeff0c4" type="xs:int" />
+                  <xs:element name="Minute" msprop:FriendlyName="Minute" msprop:DbColumnName="Minute" msprop:design-time-name="34989309-b934-4702-b343-7e4e14966084" type="xs:int" />
+                  <xs:element name="TimeOfDay" msprop:FriendlyName="TimeOfDay" msprop:DbColumnName="TimeOfDay" msprop:design-time-name="e8b4affd-f46f-4d43-b246-caafd88e7ecc" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="IsPeakHour" msprop:FriendlyName="IsPeakHour" msprop:DbColumnName="IsPeakHour" msprop:design-time-name="958a4790-3d08-4673-b713-9a6616435bff" type="xs:boolean" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_Fact_Flights" msprop:DbTableName="Fact_Flights" msprop:FriendlyName="Fact_Flights" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="96df00bf-380f-403a-b1bc-8d083ab34fc2">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="FlightKey" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="FlightKey" msprop:DbColumnName="FlightKey" msprop:design-time-name="c1b51384-5e8f-4768-9dba-f25d7056e5e6" type="xs:int" />
+                  <xs:element name="DateKey" msprop:FriendlyName="DateKey" msprop:DbColumnName="DateKey" msprop:design-time-name="7ffeabca-3aa3-477d-96e5-f0a4349407ea" type="xs:int" />
+                  <xs:element name="AirlineKey" msprop:FriendlyName="AirlineKey" msprop:DbColumnName="AirlineKey" msprop:design-time-name="8fb5c626-9f79-4f0a-b1b5-b4f5dd76170e" type="xs:int" />
+                  <xs:element name="RouteKey" msprop:FriendlyName="RouteKey" msprop:DbColumnName="RouteKey" msprop:design-time-name="f5cb2464-5ae6-4fde-bc23-36456ce0feb6" type="xs:int" />
+                  <xs:element name="OriginAirportKey" msprop:FriendlyName="OriginAirportKey" msprop:DbColumnName="OriginAirportKey" msprop:design-time-name="75f2f91a-c2d9-4cd9-8432-983330cacd45" type="xs:int" />
+                  <xs:element name="DestAirportKey" msprop:FriendlyName="DestAirportKey" msprop:DbColumnName="DestAirportKey" msprop:design-time-name="841a5b74-acde-4d8f-8047-cb71fb720ad8" type="xs:int" />
+                  <xs:element name="CancellationReasonKey" msprop:FriendlyName="CancellationReasonKey" msprop:DbColumnName="CancellationReasonKey" msprop:design-time-name="907b5a5e-8fdb-455a-8472-1bd11a761d7f" type="xs:int" minOccurs="0" />
+                  <xs:element name="ScheduledDepTimeKey" msprop:FriendlyName="ScheduledDepTimeKey" msprop:DbColumnName="ScheduledDepTimeKey" msprop:design-time-name="7bbe1992-bf6a-4e25-869c-eccc933b0aa9" type="xs:int" minOccurs="0" />
+                  <xs:element name="ActualDepTimeKey" msprop:FriendlyName="ActualDepTimeKey" msprop:DbColumnName="ActualDepTimeKey" msprop:design-time-name="a9602b6f-9c7a-4ef0-90ef-3b0ed7a0774e" type="xs:int" minOccurs="0" />
+                  <xs:element name="ScheduledArrTimeKey" msprop:FriendlyName="ScheduledArrTimeKey" msprop:DbColumnName="ScheduledArrTimeKey" msprop:design-time-name="8f303535-796c-4ecc-a41f-c06e600d32a5" type="xs:int" minOccurs="0" />
+                  <xs:element name="ActualArrTimeKey" msprop:FriendlyName="ActualArrTimeKey" msprop:DbColumnName="ActualArrTimeKey" msprop:design-time-name="10420c31-387f-48d5-b251-bd71e47be688" type="xs:int" minOccurs="0" />
+                  <xs:element name="WheelsOffTimeKey" msprop:FriendlyName="WheelsOffTimeKey" msprop:DbColumnName="WheelsOffTimeKey" msprop:design-time-name="e4010219-c7ab-4ab7-bc19-625999c6365d" type="xs:int" minOccurs="0" />
+                  <xs:element name="WheelsOnTimeKey" msprop:FriendlyName="WheelsOnTimeKey" msprop:DbColumnName="WheelsOnTimeKey" msprop:design-time-name="a3aa2efa-9e21-4aed-8e39-d5a217bce8a7" type="xs:int" minOccurs="0" />
+                  <xs:element name="FlightNumber" msprop:FriendlyName="FlightNumber" msprop:DbColumnName="FlightNumber" msprop:design-time-name="0b3d3e05-34c5-41f0-aea7-c9c025c150bb" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="TailNumber" msprop:FriendlyName="TailNumber" msprop:DbColumnName="TailNumber" msprop:design-time-name="c79c3d89-020f-4217-827a-b1038a2b98bf" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="DepDelay" msprop:FriendlyName="DepDelay" msprop:DbColumnName="DepDelay" msprop:design-time-name="0e542d71-ea7a-4bf0-8cc5-4979a99f0e40" type="xs:int" minOccurs="0" />
+                  <xs:element name="ArrDelay" msprop:FriendlyName="ArrDelay" msprop:DbColumnName="ArrDelay" msprop:design-time-name="ffc90859-5416-4cf4-863b-f003da49f2c0" type="xs:int" minOccurs="0" />
+                  <xs:element name="AirTime" msprop:FriendlyName="AirTime" msprop:DbColumnName="AirTime" msprop:design-time-name="ea58300f-46d1-40e0-b1e9-29fe5a9e1eee" type="xs:int" minOccurs="0" />
+                  <xs:element name="ActualElapsedTime" msprop:FriendlyName="ActualElapsedTime" msprop:DbColumnName="ActualElapsedTime" msprop:design-time-name="de55755e-4028-4f9a-b974-4b91abf7b910" type="xs:int" minOccurs="0" />
+                  <xs:element name="Distance" msprop:FriendlyName="Distance" msprop:DbColumnName="Distance" msprop:design-time-name="75a152ce-b12e-4207-ae2a-ebdcbc219a50" type="xs:int" minOccurs="0" />
+                  <xs:element name="TaxiIn" msprop:FriendlyName="TaxiIn" msprop:DbColumnName="TaxiIn" msprop:design-time-name="33d2a39c-9a5f-412b-9a1b-b67f3d6b6dfa" type="xs:int" minOccurs="0" />
+                  <xs:element name="TaxiOut" msprop:FriendlyName="TaxiOut" msprop:DbColumnName="TaxiOut" msprop:design-time-name="91beaa33-2d35-4086-8053-aa7d18874b0c" type="xs:int" minOccurs="0" />
+                  <xs:element name="CarrierDelay" msprop:FriendlyName="CarrierDelay" msprop:DbColumnName="CarrierDelay" msprop:design-time-name="375ac8ca-ade9-4d7a-ab3d-141e292bd532" type="xs:int" minOccurs="0" />
+                  <xs:element name="WeatherDelay" msprop:FriendlyName="WeatherDelay" msprop:DbColumnName="WeatherDelay" msprop:design-time-name="3760bc1a-497c-40c9-ba37-0a7431f4d72c" type="xs:int" minOccurs="0" />
+                  <xs:element name="NASDelay" msprop:FriendlyName="NASDelay" msprop:DbColumnName="NASDelay" msprop:design-time-name="0f68dee5-b540-40a1-902f-764ebb2f1974" type="xs:int" minOccurs="0" />
+                  <xs:element name="SecurityDelay" msprop:FriendlyName="SecurityDelay" msprop:DbColumnName="SecurityDelay" msprop:design-time-name="f5e1562b-652c-4c16-bacb-df768bc96a16" type="xs:int" minOccurs="0" />
+                  <xs:element name="LateAircraftDelay" msprop:FriendlyName="LateAircraftDelay" msprop:DbColumnName="LateAircraftDelay" msprop:design-time-name="40acb986-e05f-47cd-93e2-a0fea0ed801e" type="xs:int" minOccurs="0" />
+                  <xs:element name="IsCancelled" msprop:FriendlyName="IsCancelled" msprop:DbColumnName="IsCancelled" msprop:design-time-name="4e9f962c-7b1f-4522-abf4-e1c00f4883c2" type="xs:int" minOccurs="0" />
+                  <xs:element name="IsDiverted" msprop:FriendlyName="IsDiverted" msprop:DbColumnName="IsDiverted" msprop:design-time-name="80033832-b7c9-4610-8292-a69dad770033" type="xs:int" minOccurs="0" />
+                  <xs:element name="SourceFile" msprop:FriendlyName="SourceFile" msprop:DbColumnName="SourceFile" msprop:design-time-name="76c2426c-aa47-4de0-a7cb-684cf66d67bb" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Source_CreatedAt" msprop:FriendlyName="Source_CreatedAt" msprop:DbColumnName="Source_CreatedAt" msprop:design-time-name="8588300c-eaa6-4d60-9428-33f45188271b" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="Source_ModifiedAt" msprop:FriendlyName="Source_ModifiedAt" msprop:DbColumnName="Source_ModifiedAt" msprop:design-time-name="5f98194a-558f-4ecc-bf71-de25223f0a40" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="LoadDate" msprop:FriendlyName="LoadDate" msprop:DbColumnName="LoadDate" msprop:design-time-name="34803b3d-ccdb-4111-b6c2-6e8c272e87cc" type="xs:dateTime" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:choice>
+        </xs:complexType>
+        <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Airlines" />
+          <xs:field xpath="AirlineKey" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Airports_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Airports" />
+          <xs:field xpath="AirportKey" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_CancellationReason_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_CancellationReason" />
+          <xs:field xpath="CancellationReasonKey" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Date_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Date" />
+          <xs:field xpath="DateKey" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Route_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Route" />
+          <xs:field xpath="RouteKey" />
+        </xs:unique>
+        <xs:unique name="dbo_Dim_Time_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Dim_Time" />
+          <xs:field xpath="TimeKey" />
+        </xs:unique>
+        <xs:unique name="dbo_Fact_Flights_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_Fact_Flights" />
+          <xs:field xpath="FlightKey" />
+        </xs:unique>
+        <xs:keyref name="FK_FactFlights_DimTime_WheelsOff" refer="dbo_Dim_Time_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Flights" />
+          <xs:field xpath="WheelsOffTimeKey" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactFlights_DimRoute" refer="dbo_Dim_Route_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Flights" />
+          <xs:field xpath="RouteKey" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactFlights_DimCancellationReason" refer="dbo_Dim_CancellationReason_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Flights" />
+          <xs:field xpath="CancellationReasonKey" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactFlights_DimTime_ActualDep" refer="dbo_Dim_Time_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Flights" />
+          <xs:field xpath="ActualDepTimeKey" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactFlights_DimTime_ScheduledDep" refer="dbo_Dim_Time_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Flights" />
+          <xs:field xpath="ScheduledDepTimeKey" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactFlights_DimDate" refer="dbo_Dim_Date_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Flights" />
+          <xs:field xpath="DateKey" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactFlights_DimTime_ActualArr" refer="dbo_Dim_Time_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Flights" />
+          <xs:field xpath="ActualArrTimeKey" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactFlights_DimAirlines" refer="Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Flights" />
+          <xs:field xpath="AirlineKey" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactFlights_DimTime_ScheduledArr" refer="dbo_Dim_Time_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Flights" />
+          <xs:field xpath="ScheduledArrTimeKey" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactFlights_DimAirports_Origin" refer="dbo_Dim_Airports_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Flights" />
+          <xs:field xpath="OriginAirportKey" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactFlights_DimAirports_Dest" refer="dbo_Dim_Airports_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Flights" />
+          <xs:field xpath="DestAirportKey" />
+        </xs:keyref>
+        <xs:keyref name="FK_FactFlights_DimTime_WheelsOn" refer="dbo_Dim_Time_Constraint1">
+          <xs:selector xpath=".//dbo_Fact_Flights" />
+          <xs:field xpath="WheelsOnTimeKey" />
+        </xs:keyref>
+      </xs:element>
+    </xs:schema>
+    <Flight_DSV xmlns="" />
+  </Schema>
+</DataSourceView>

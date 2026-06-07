@@ -1,0 +1,14 @@
+.DS_Store
+*.tmp
+*.log
+*.bak
+*.user
+*.suo
+.vs/
+bin/
+obj/
+
+# Large raw datasets
+data/raw/
+*.csv
+*.xlsx

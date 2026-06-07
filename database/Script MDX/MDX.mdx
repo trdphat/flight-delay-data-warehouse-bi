@@ -1,0 +1,56 @@
+--1a chuyến bay theo năm--
+WITH
+SELECT
+    { [Measures].[Fact Flights Count] } ON COLUMNS,
+    NON EMPTY [Dim_Date].[Year].MEMBERS ON ROWS
+FROM [Flight_DSV];
+
+--1b chuyến bay theo quý--
+WITH
+SELECT
+    { [Measures].[TotalFlights] } ON COLUMNS,
+    NON EMPTY
+    ( [Dim Date].[Year].MEMBERS * [Dim Date].[Quarter].MEMBERS ) ON ROWS
+FROM [Flight_DSV];
+--1c chuyến bay theo tháng-- 
+WITH
+
+SELECT
+    { [Measures].[Fact Flights Count] } ON COLUMNS,
+    NON EMPTY
+    ( [Dim_Date].[Year].MEMBERS * [Dim_Date].[Month].MEMBERS ) ON ROWS
+FROM [Flight_DSV];
+
+--2. Top 5 hãng hàng không--
+WITH
+SET [Top5Airlines] AS
+    TOPCOUNT(
+        [Dim_Airlines].[Airline Name].Children,
+        5,
+        [Measures].[Fact Flights Count]
+    )
+
+SELECT
+    { [Measures].[Fact Flights Count] } ON COLUMNS,
+    NON EMPTY [Top5Airlines] ON ROWS
+FROM [Flight_DSV];
+--3. Tỉ lệ chuyến bay đúng giờ (OTP) theo hãng hàng không. --
+WITH
+SELECT
+    { [Measures].[OTP_Rate], [Measures].[Fact Flights Count] } ON COLUMNS,
+    NON EMPTY [Dim_Airlines].[Airline Name].MEMBERS ON ROWS
+FROM [Flight_DSV];
+--4.Tỉ lệ hủy chuyến theo nguyên nhân.--
+WITH
+SELECT
+    { [Measures].[Cancel_Rate], [Measures].[CancelledFlights] } ON COLUMNS,
+    NON EMPTY [Dim_CancellationReason].[ReasonCode].MEMBERS ON ROWS
+FROM [Flight_DSV];
+--5 Trung bình thời gian delay theo sân bay đi/đến --
+WITH
+
+SELECT
+    { [Measures].[AvgDepDelay], [Measures].[Fact Flights Count] } ON COLUMNS,
+    NON EMPTY [Dim_Airports (Origin Airport)].[AirportName].MEMBERS ON ROWS
+FROM [Flight_DSV];
+

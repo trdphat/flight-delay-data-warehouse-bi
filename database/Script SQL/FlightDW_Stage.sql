@@ -1,0 +1,81 @@
+/* ==========================================================================
+   PHẦN 1: KHỞI TẠO DATABASE STAGING
+   Mục đích: Chứa dữ liệu thô (Raw Data) từ file CSV. 
+   Đặc điểm: Không ràng buộc khóa ngoại, kiểu dữ liệu chủ yếu là VARCHAR/NVARCHAR.
+   ========================================================================== */
+
+USE master;
+GO
+
+IF EXISTS (SELECT name FROM sys.databases WHERE name = N'FlightDW_Stage')
+BEGIN
+    ALTER DATABASE FlightDW_Stage SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    DROP DATABASE FlightDW_Stage;
+END
+GO
+
+CREATE DATABASE FlightDW_Stage;
+GO
+
+USE FlightDW_Stage;
+GO
+
+-- 1.1 Bảng Stage_Airlines
+CREATE TABLE Stage_Airlines (
+    IATA_CODE VARCHAR(50),
+    AIRLINE NVARCHAR(255),
+    Load_Date DATETIME DEFAULT GETDATE()
+);
+GO
+
+-- 1.2 Bảng Stage_Airports
+CREATE TABLE Stage_Airports (
+    IATA_CODE VARCHAR(50),
+    AIRPORT NVARCHAR(255),
+    CITY NVARCHAR(255),
+    STATE VARCHAR(50),
+    COUNTRY VARCHAR(50),
+    LATITUDE VARCHAR(50),
+    LONGITUDE VARCHAR(50),
+    Load_Date DATETIME DEFAULT GETDATE()
+);
+GO
+
+-- 1.3 Bảng Stage_Flights (Chứa toàn bộ cột từ CSV)
+CREATE TABLE Stage_Flights (
+    YEAR VARCHAR(10),
+    MONTH VARCHAR(10),
+    DAY VARCHAR(10),
+    DAY_OF_WEEK VARCHAR(10),
+    AIRLINE VARCHAR(10),
+    FLIGHT_NUMBER VARCHAR(20),
+    TAIL_NUMBER VARCHAR(20),
+    ORIGIN_AIRPORT VARCHAR(10),
+    DESTINATION_AIRPORT VARCHAR(10),
+    SCHEDULED_DEPARTURE VARCHAR(10),
+    DEPARTURE_TIME VARCHAR(10),
+    DEPARTURE_DELAY VARCHAR(10),
+    TAXI_OUT VARCHAR(10),
+    WHEELS_OFF VARCHAR(10),
+    SCHEDULED_TIME VARCHAR(10),
+    ELAPSED_TIME VARCHAR(10),
+    AIR_TIME VARCHAR(10),
+    DISTANCE VARCHAR(20),
+    WHEELS_ON VARCHAR(10),
+    TAXI_IN VARCHAR(10),
+    SCHEDULED_ARRIVAL VARCHAR(10),
+    ARRIVAL_TIME VARCHAR(10),
+    ARRIVAL_DELAY VARCHAR(10),
+    DIVERTED VARCHAR(10),
+    CANCELLED VARCHAR(10),
+    CANCELLATION_REASON VARCHAR(10),
+    AIR_SYSTEM_DELAY VARCHAR(10),
+    SECURITY_DELAY VARCHAR(10),
+    AIRLINE_DELAY VARCHAR(10),
+    LATE_AIRCRAFT_DELAY VARCHAR(10),
+    WEATHER_DELAY VARCHAR(10),
+    
+    Source_Filename NVARCHAR(100),
+    Load_Date DATETIME DEFAULT GETDATE()
+);
+GO
